@@ -1,320 +1,155 @@
-\# AI-Powered E-Commerce Business Intelligence Platform
+# AI-Powered E-Commerce Business Intelligence Platform
 
+An end-to-end data analytics and business intelligence project built using the **Olist Brazilian E-Commerce Public Dataset**.
 
+This project demonstrates how raw e-commerce data can be transformed into meaningful business insights using Python, SQL, Machine Learning, Power BI, and Streamlit.
 
-\## Project Overview
+The objective is to analyze sales performance, customer behavior, product categories, geographic distribution, delivery operations, and revenue trends to support data-driven business decisions.
 
+**GitHub Repository:** [AI E-Commerce Analytics](https://github.com/chintansonawala123-sudo/ecommerce-analytics-project-2026)
 
+---
 
-An end-to-end e-commerce analytics project built using the Olist Brazilian E-Commerce Public Dataset.
+## Technologies Used
 
+- **Python** – Data analysis and application development
+- **Pandas and NumPy** – Data manipulation and analysis
+- **Matplotlib** – Data visualization
+- **SQL and SQLite** – Business data analysis
+- **Scikit-learn** – Machine learning and sales forecasting
+- **Power BI** – Interactive business dashboards
+- **Streamlit** – Interactive business intelligence application
+- **OpenAI API** – Prepared integration for AI-powered business insights
 
+---
 
-The project combines data cleaning, exploratory data analysis, SQL business analysis, machine learning-based sales forecasting, Power BI dashboards, and a Streamlit business intelligence application.
+## Project Features
 
+### 1. Data Cleaning and Preparation
 
+- Inspected and prepared the original Olist datasets.
+- Investigated missing values and duplicate records.
+- Performed data quality checks.
+- Created cleaned datasets for downstream analysis.
+- Documented the data cleaning process.
 
-The goal is to transform raw e-commerce data into meaningful business insights that support data-driven decision-making.
+### 2. Sales Performance Analysis
 
+- Monthly and yearly revenue trends.
+- Order and sales performance analysis.
+- Revenue growth analysis.
+- Average Order Value (AOV).
+- Delivered sales performance.
 
+### 3. Product and Customer Analysis
 
-\## Technologies Used
+- Top-performing product categories.
+- Category revenue and pricing analysis.
+- Product category Pareto analysis.
+- Customer acquisition trends.
+- Repeat customer analysis.
+- Customer revenue distribution and segmentation.
 
+### 4. Geographic and Delivery Analysis
 
+- State-wise revenue analysis.
+- Average delivery time by state.
+- Late delivery rate analysis.
+- Shipping type performance.
+- Same-state versus cross-state delivery comparison.
 
-\- Python
+### 5. SQL Business Analysis
 
-\- Pandas and NumPy
+- Created an SQLite analytical database.
+- Designed SQL queries to answer business questions.
+- Analyzed sales, orders, products, and payments.
+- Documented findings in a business analysis report.
 
-\- Matplotlib
+The SQLite database is excluded from the GitHub repository because of its file size. It can be recreated locally through the SQL analysis notebook.
 
-\- SQL and SQLite
+### 6. Machine Learning – Sales Forecasting
 
-\- Scikit-learn
+- Developed and evaluated machine learning forecasting models.
+- Compared Random Forest and Gradient Boosting models.
+- Evaluated model performance against a previous-month baseline.
+- Used walk-forward validation.
+- Generated a September 2018 revenue forecast.
 
-\- Power BI
+**Final feature-engineered Random Forest evaluation:**
 
-\- Streamlit
+| Metric | Random Forest | Previous-Month Baseline |
+|---|---:|---:|
+| MAE | R$85,280.58 | R$96,930.96 |
+| RMSE | R$104,233.66 | R$129,049.98 |
 
-\- OpenAI API integration (prepared; requires API credits)
+The Random Forest model improved both MAE and RMSE over the baseline in the nine-month walk-forward evaluation.
 
+*Note: The dataset contains only 24 monthly observations, so forecasting results should be interpreted cautiously.*
 
+### 7. Power BI Dashboards
 
-\## Project Features
+Two interactive dashboard pages were developed:
 
+- **Sales Overview** – Revenue, orders, customers, average order value, and product category performance.
+- **Geographic and Delivery Analysis** – State-wise sales, delivery performance, and shipping analysis.
 
+### 8. Streamlit Business Intelligence Application
 
-\### 1. Data Cleaning and Preparation
+The application contains eight sections:
 
-\- Inspected and cleaned the original datasets.
+1. Sales Overview
+2. Customer Analytics
+3. Geographic Analysis
+4. Delivery Analysis
+5. Sales Forecasting
+6. AI Business Insights
+7. AI Business Analyst
+8. Dataset Overview
 
-\- Investigated missing values and duplicate records.
+The two AI-powered sections are temporarily paused because the OpenAI API account currently has no available credits. Their original implementations are backed up separately.
 
-\- Prepared cleaned datasets for analysis.
+All other dashboard sections are available without OpenAI API credits.
 
+---
 
-
-\### 2. Sales Performance Analysis
-
-\- Monthly and yearly revenue trends.
-
-\- Order and sales performance.
-
-\- Revenue growth analysis.
-
-\- Average order value.
-
-
-
-\### 3. Product and Customer Analysis
-
-\- Top-performing product categories.
-
-\- Category revenue and pricing analysis.
-
-\- Customer acquisition and repeat purchase analysis.
-
-\- Customer revenue trends.
-
-
-
-\### 4. Geographic and Delivery Analysis
-
-\- State-wise revenue analysis.
-
-\- Delivery performance analysis.
-
-\- Late delivery rate analysis.
-
-\- Same-state versus cross-state delivery comparison.
-
-
-
-\### 5. SQL Business Analysis
-
-\- Created an SQLite database.
-
-\- Built analytical queries to answer business questions.
-
-\- Generated a business analysis report.
-
-
-
-\### 6. Sales Forecasting
-
-\- Developed machine learning forecasting models.
-
-\- Compared model performance against a baseline.
-
-\- Evaluated predictions using MAE, RMSE, and MAPE.
-
-\- Generated a September 2018 revenue forecast.
-
-
-
-\### 7. Power BI Dashboard
-
-\- Sales Overview dashboard.
-
-\- Geographic and Delivery Analysis dashboard.
-
-
-
-\### 8. Streamlit Business Intelligence Application
-
-
-
-The application includes eight sections:
-
-
-
-1\. Sales Overview
-
-2\. Customer Analytics
-
-3\. Geographic Analysis
-
-4\. Delivery Analysis
-
-5\. Sales Forecasting
-
-6\. AI Business Insights
-
-7\. AI Business Analyst
-
-8\. Dataset Overview
-
-
-
-The two AI sections are currently paused because OpenAI API credits are unavailable. Their original implementation is backed up separately.
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
-AI\_Ecommerce\_Analytics/
-
+AI_Ecommerce_Analytics/
 │
-
 ├── data/
-
-│   ├── original/
-
+│   ├── [Original Olist CSV files]
 │   └── processed/
-
+│       ├── delivered_sales.csv
+│       ├── sales_cleaned.csv
+│       ├── orders_cleaned.csv
+│       ├── order_items_cleaned.csv
+│       ├── payments_cleaned.csv
+│       └── products_cleaned.csv
 │
-
 ├── notebooks/
-
-│   ├── 01\_data\_inspection.ipynb
-
-│   ├── 02\_sales\_performance\_eda.ipynb
-
-│   ├── 03\_product\_customer\_eda.ipynb
-
-│   ├── 04\_geographic\_delivery\_eda.ipynb
-
-│   ├── 05\_sql\_business\_analysis.ipynb
-
-│   └── 06\_sales\_forecasting.ipynb
-
+│   ├── 01_data_inspection.ipynb
+│   ├── 02_sales_performance_eda.ipynb
+│   ├── 03_product_customer_eda.ipynb
+│   ├── 04_geographic_delivery_eda.ipynb
+│   ├── 05_sql_business_analysis.ipynb
+│   └── 06_sales_forecasting.ipynb
 │
-
 ├── reports/
-
-├── visuals/
-
-├── app/
-
-│   └── app.py
-
-├── .streamlit/
-
-│   └── secrets.toml
-
+│   ├── data_cleaning_report.md
+│   ├── product_category_analysis_report.md
+│   └── sql_business_analysis_report.md
 │
-
-├── AI\_Features\_Backup.txt
-
-└── README.md
-
-```
-
-
-
-\## How to Run the Streamlit Application
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
-
-```
-
-
-
-\### 2. Open the project directory
-
-
-
-```bash
-
-cd AI\_Ecommerce\_Analytics
-
-```
-
-
-
-\### 3. Create and activate a virtual environment
-
-
-
-```bash
-
-python -m venv venv
-
-venv\\Scripts\\activate
-
-```
-
-
-
-\### 4. Install project dependencies
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### 5. Configure API credentials
-
-
-
-If enabling the OpenAI-powered features, configure your API key securely in:
-
-
-
-```text
-
-.streamlit/secrets.toml
-
-```
-
-
-
-Never publish your API key.
-
-
-
-\### 6. Start the application
-
-
-
-```bash
-
-streamlit run app/app.py
-
-```
-
-
-
-\## Important Business Metric Definitions and Limitations
-
-
-
-\- Revenue represents product item prices, not profit.
-
-\- The dataset covers a limited historical period.
-
-\- Sales forecasting results are based on a relatively small monthly dataset.
-
-\- Historical forecasting performance does not guarantee future accuracy.
-
-\- AI-generated features require an active OpenAI API account with available API credits.
-
-
-
-\## Project Objective
-
-
-
-This project demonstrates practical skills in data analytics, data visualization, SQL, machine learning, dashboard development, and AI application integration.
-
-
-
-It showcases an end-to-end approach to converting raw business data into analytical insights and interactive business intelligence tools.
-
+├── visuals/
+│   └── [Saved analytical charts]
+│
+├── app/
+│   └── app.py
+│
+├── notepad/
+│   ├── AI Buisiness Insights.txt
+│   └── AI Business Analyst.txt
+│
+├── requirements.txt
+├── .gitignore
+└
