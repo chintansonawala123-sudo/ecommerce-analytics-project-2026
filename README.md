@@ -112,6 +112,22 @@ All other dashboard sections are available without OpenAI API credits.
 
 ---
 
+## Dashboard Screenshots
+
+### Power BI – Sales Overview
+![Power BI Sales Overview](visuals/powerbi_sales_overview.png)
+
+### Power BI – Geographic & Delivery Analysis
+![Power BI Geographic and Delivery Analysis](visuals/powerbi_geographic_delivery.png)
+
+### Streamlit – Sales Overview
+![Streamlit Sales Overview](visuals/streamlit_sales_overview.png)
+
+### Streamlit – Sales Forecasting
+![Streamlit Sales Forecasting](visuals/streamlit_sales_forecasting.png)
+
+---
+
 ## Project Structure
 
 ```text
