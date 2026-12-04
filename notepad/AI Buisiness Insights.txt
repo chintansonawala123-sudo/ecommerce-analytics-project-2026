@@ -1,0 +1,52 @@
+
+elif page == "AI Business Insights":
+
+    st.header("AI-Powered Business Insights")
+
+    st.write(
+        "Generate business observations and recommendations "
+        "using your actual e-commerce analytics."
+    )
+
+    if st.button("Generate AI Business Insights"):
+
+        try:
+
+            client = get_openai_client()
+
+            if client is None:
+
+                st.error(
+                    "OpenAI API key not found. "
+                    "Configure your API key first."
+                )
+
+            else:
+
+                with st.spinner(
+                    "AI is analysing your business data..."
+                ):
+
+                    response = client.responses.create(
+                        model="gpt-5.5",
+                        instructions=(
+                            "You are an experienced e-commerce "
+                            "business analyst. Analyse the supplied "
+                            "business metrics. Give accurate insights, "
+                            "practical recommendations, and limitations. "
+                            "Do not invent metrics. Revenue is item price, "
+                            "not profit."
+                        ),
+                        input=(
+                            "Analyse this business data and provide "
+                            "five important insights and five actionable "
+                            "recommendations:\n\n"
+                            + get_business_context()
+                        )
+                    )
+
+                st.markdown(response.output_text)
+
+        except Exception as error:
+
+            st.error(f"AI request failed: {error}")

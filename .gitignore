@@ -1,0 +1,26 @@
+
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+
+# API credentials and secrets
+.streamlit/secrets.toml
+
+# Python cache files
+*.pyc
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Exclude original raw Olist CSV files
+data/*.csv
+
+# Exclude large SQLite database
+data/processed/olist_analytics.db

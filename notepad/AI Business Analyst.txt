@@ -1,0 +1,89 @@
+
+elif page == "AI Business Analyst":
+
+    st.header("Ask Your AI Business Analyst")
+
+    st.write(
+        "Ask questions about sales, customers, categories, "
+        "and geographic performance."
+    )
+
+    if "chat_history" not in st.session_state:
+        st.session_state.chat_history = []
+
+    for message in st.session_state.chat_history:
+
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+    question = st.chat_input(
+        "Ask a question about your e-commerce business..."
+    )
+
+    if question:
+
+        st.session_state.chat_history.append({
+            "role": "user",
+            "content": question
+        })
+
+        with st.chat_message("user"):
+            st.markdown(question)
+
+        try:
+
+            client = get_openai_client()
+
+            if client is None:
+
+                answer = (
+                    "Please configure your OpenAI API key "
+                    "before using the AI analyst."
+                )
+
+            else:
+
+                conversation = [
+                    {
+                        "role": message["role"],
+                        "content": message["content"]
+                    }
+                    for message in st.session_state.chat_history[-10:]
+                ]
+
+                with st.spinner("Analysing your question..."):
+
+                    response = client.responses.create(
+                        model="gpt-5.5",
+                        instructions=(
+                            "You are an AI e-commerce business analyst. "
+                            "Answer questions using only the business "
+                            "context provided below and general business "
+                            "reasoning. Never invent data or claim to have "
+                            "queried the underlying database. If a metric "
+                            "is unavailable, say so. Revenue means item "
+                            "price and is not profit.\n\n"
+                            "BUSINESS DATA:\n"
+                            + get_business_context()
+                        ),
+                        input=conversation
+                    )
+
+                answer = response.output_text
+
+            st.session_state.chat_history.append({
+                "role": "assistant",
+                "content": answer
+            })
+
+            with st.chat_message("assistant"):
+                st.markdown(answer)
+
+        except Exception as error:
+
+            st.error(f"AI analyst error: {error}")
+
+    if st.button("Clear Chat"):
+
+        st.session_state.chat_history = []
+        st.rerun()
